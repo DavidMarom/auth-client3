@@ -1,22 +1,28 @@
-import logo from './logo.svg';
 import './App.css';
+import { fetchBooks } from './services/books.js';
+import { login, logout } from './services/auth.js';
 
 function App() {
+
+  const handleBooks = () => {
+    fetchBooks().then(books => {
+      console.log("Books fetched:", books);
+    }).catch(error => {
+      console.error("Error fetching books:", error);
+    });
+  };
+
+  const handleLogin = () => { login("David", "1234") };
+  const handleLogout = () => { logout() };
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+
+        <button onClick={handleBooks}>Get Books</button>
+        <button onClick={handleLogin}>Login</button>
+        <button onClick={handleLogout}>Logout</button>
+
       </header>
     </div>
   );
