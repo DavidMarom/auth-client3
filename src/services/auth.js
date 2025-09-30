@@ -15,8 +15,10 @@ export const login = (user, pass) => {
 };
 
 export const logout = () => {
-    const token = localStorage.getItem("token");
-    localStorage.removeItem("token");
-    return httpPost("/logout", { token });
+    return httpPost("/logout").then((response) => {
+        localStorage.removeItem("token");
+        console.log("Logged out successfully");
+        return response;
+    });
 };
 
